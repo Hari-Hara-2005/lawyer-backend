@@ -7,6 +7,7 @@ const {
     updateRentalProperty,
     deleteRentalProperty,
 } = require("../controllers/rentalPropertiesController");
+const { requireAdminAuth } = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
@@ -17,12 +18,12 @@ router.get("/", getRentalProperties);
 router.get("/:id", getRentalPropertyById);
 
 // CREATE
-router.post("/", createRentalProperty);
+router.post("/", requireAdminAuth, createRentalProperty);
 
 // UPDATE
-router.put("/:id", updateRentalProperty);
+router.put("/:id", requireAdminAuth, updateRentalProperty);
 
 // DELETE
-router.delete("/:id", deleteRentalProperty);
+router.delete("/:id", requireAdminAuth, deleteRentalProperty);
 
 module.exports = router;

@@ -4,6 +4,8 @@ require("dotenv").config();
 
 const acquisitionPropertiesRoutes = require("./routes/acquisitionPropertiesRoutes");
 const rentalPropertiesRoutes = require("./routes/rentalPropertiesRoutes");
+const authRoutes = require("./routes/authRoutes");
+const { initUsersOnce } = require("./config/initUsers");
 
 const app = express();
 
@@ -26,6 +28,13 @@ app.use(
 );
 
 app.use(express.json());
+
+initUsersOnce().catch((err) => {
+    console.error("Failed to initialize users table:", err);
+});
+
+// Authentication
+app.use("/api/auth", authRoutes);
 
 // Acquisition properties
 app.use(
